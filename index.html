@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Up - The Future of Learning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1120;
+            background-image: 
+                radial-gradient(at 20% 20%, hsla(212,45%,15%,1) 0px, transparent 50%),
+                radial-gradient(at 80% 20%, hsla(282,50%,10%,1) 0px, transparent 50%),
+                radial-gradient(at 80% 80%, hsla(262,55%,15%,1) 0px, transparent 50%),
+                radial-gradient(at 20% 80%, hsla(212,50%,10%,1) 0px, transparent 50%);
+            color: #e2e8f0;
+            overflow-x: hidden; /* Prevent horizontal scrollbar from animations */
+        }
+
+        /* --- Glassmorphism Elements --- */
+        .glass-nav, .testimonial-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* --- Gradients --- */
+        .logo-gradient, .hero-title-gradient, .section-title-gradient {
+            background: linear-gradient(to right, #818cf8, #d8b4fe);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- Button Styles --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.2);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(168, 85, 247, 0.3);
+        }
+        .btn-ai {
+            background: linear-gradient(to right, #a855f7, #f472b6);
+            box-shadow: 0 0 20px rgba(216, 180, 254, 0.3);
+        }
+        .btn-ai:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 30px rgba(216, 180, 254, 0.5);
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.2), transparent 60%);
+            filter: blur(100px);
+            pointer-events: none;
+        }
+
+        /* --- Category & Course Cards --- */
+        .category-card, .course-card {
+            border: 1px solid #1e293b;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .category-card {
+             background-color: rgba(15, 23, 42, 0.5);
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .category-card:before, .course-card:before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0), rgba(168, 85, 247, 0));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            transition: background 0.4s ease;
+            pointer-events: none;
+        }
+        .category-card:hover:before, .course-card:hover:before {
+            background: linear-gradient(135deg, #a855f7, #f472b6);
+        }
+
+        .course-card { background-color: #0f172a; }
+        .course-card .thumbnail-wrapper { overflow: hidden; }
+        .course-card img { transition: transform 0.4s ease; }
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .course-card:hover img { transform: scale(1.05); }
+
+        /* --- About Section --- */
+        .about-image-wrapper {
+            position: relative;
+        }
+        .about-image-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 1.5rem; /* 2xl */
+            background: radial-gradient(circle at top right, rgba(168, 85, 247, 0.3), transparent 50%);
+            pointer-events: none;
+        }
+        
+        /* --- Testimonials Section --- */
+        .testimonial-card {
+            transition: transform 0.3s ease;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* --- Footer --- */
+        .footer-link {
+            transition: color 0.3s ease;
+        }
+        .footer-link:hover {
+            color: #c084fc;
+        }
+        .social-icon {
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .social-icon:hover {
+            transform: scale(1.1);
+            color: #c084fc;
+        }
+
+
+        /* --- Animation Classes --- */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200">
+
+    <!-- Section 1: Glassmorphism Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold logo-gradient">Skill Up</h1>
+            <a href="login.html" class="btn btn-primary text-white">Login</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Section 2: Hero Section -->
+        <section id="hero" class="hero-section px-4">
+            <div class="z-10 flex flex-col items-center">
+                <h1 class="text-5xl md:text-7xl font-extrabold hero-title-gradient reveal-up">Unlock Your Potential</h1>
+                <p class="mt-6 max-w-2xl text-lg md:text-xl text-slate-400 reveal-up">Master in-demand skills with our project-based courses, guided by industry experts and powered by intelligent AI learning tools.</p>
+                <div class="mt-10 flex flex-col sm:flex-row gap-4 reveal-up">
+                    <a href="#" class="btn bg-slate-800 border border-slate-700 hover:bg-slate-700 text-white">View all courses</a>
+                    <a href="#" class="btn btn-ai text-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M12 3L12 3C17.5228 3 22 7.47715 22 13L22 13C22 15.8486 20.2458 18.3315 17.6565 19.3112L17.5 19.375"/><path d="M12 21L12 21C6.47715 21 2 16.5228 2 11L2 11C2 8.15135 3.75421 5.66851 6.34346 4.68879L6.5 4.625"/><path d="M19.5 10.5L18 9L16.5 10.5"/><path d="M4.5 13.5L6 15L7.5 13.5"/><path d="M12 5L12 2"/><path d="M12 22L12 19"/></svg>
+                        Search with AI
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Courses Overview -->
+        <section id="categories" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-extrabold section-title-gradient reveal-up">Explore by Category</h2>
+                    <p class="mt-4 text-lg text-slate-400 max-w-2xl mx-auto reveal-up" style="transition-delay: 200ms;">Find the perfect course to match your passion. We cover everything from design to data science.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                    <a href="#" class="category-card p-6 rounded-2xl flex flex-col items-center text-center reveal-up" style="transition-delay: 300ms;"><div class="w-16 h-16 mb-4 flex items-center justify-center text-indigo-400"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></div><h3 class="font-semibold text-lg text-slate-200">UI/UX Design</h3></a>
+                    <a href="#" class="category-card p-6 rounded-2xl flex flex-col items-center text-center reveal-up" style="transition-delay: 400ms;"><div class="w-16 h-16 mb-4 flex items-center justify-center text-purple-400"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></div><h3 class="font-semibold text-lg text-slate-200">Web Dev</h3></a>
+                    <a href="#" class="category-card p-6 rounded-2xl flex flex-col items-center text-center reveal-up" style="transition-delay: 500ms;"><div class="w-16 h-16 mb-4 flex items-center justify-center text-pink-400"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></div><h3 class="font-semibold text-lg text-slate-200">App Dev</h3></a>
+                    <a href="#" class="category-card p-6 rounded-2xl flex flex-col items-center text-center reveal-up" style="transition-delay: 600ms;"><div class="w-16 h-16 mb-4 flex items-center justify-center text-red-400"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></div><h3 class="font-semibold text-lg text-slate-200">Hacking</h3></a>
+                    <a href="#" class="category-card p-6 rounded-2xl flex flex-col items-center text-center reveal-up" style="transition-delay: 700ms;"><div class="w-16 h-16 mb-4 flex items-center justify-center text-sky-400"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div><h3 class="font-semibold text-lg text-slate-200">Data Science</h3></a>
+                    <a href="#" class="category-card p-6 rounded-2xl flex flex-col items-center text-center reveal-up" style="transition-delay: 800ms;"><div class="w-16 h-16 mb-4 flex items-center justify-center text-emerald-400"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><h3 class="font-semibold text-lg text-slate-200">Marketing</h3></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Popular Courses -->
+        <section id="popular-courses" class="py-20 bg-slate-950/50">
+             <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-extrabold section-title-gradient reveal-up">Our Most Popular Courses</h2>
+                    <p class="mt-4 text-lg text-slate-400 max-w-2xl mx-auto reveal-up" style="transition-delay: 200ms;">Join thousands of learners who have transformed their careers with our top-rated courses.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <a href="#" class="course-card block rounded-2xl overflow-hidden reveal-up" style="transition-delay: 300ms;"><div class="thumbnail-wrapper rounded-t-2xl"><img src="https://placehold.co/600x400/0f172a/c4b5fd?text=React+Mastery&font=inter" alt="Course thumbnail" class="w-full h-48 object-cover"></div><div class="p-6"><h3 class="font-bold text-xl text-slate-100 mb-2">Advanced React & Redux</h3><p class="text-slate-400 text-sm mb-4">Build complex, scalable web applications with the most popular front-end library.</p><div class="flex items-center justify-between text-sm text-slate-500 font-medium"><span>By Jane Smith</span><span class="flex items-center gap-1 text-amber-400"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>4.9</span></div></div></a>
+                    <a href="#" class="course-card block rounded-2xl overflow-hidden reveal-up" style="transition-delay: 400ms;"><div class="thumbnail-wrapper rounded-t-2xl"><img src="https://placehold.co/600x400/0f172a/f9a8d4?text=AI+Developer&font=inter" alt="Course thumbnail" class="w-full h-48 object-cover"></div><div class="p-6"><h3 class="font-bold text-xl text-slate-100 mb-2">AI and Machine Learning</h3><p class="text-slate-400 text-sm mb-4">Master Python, TensorFlow, and PyTorch to build and deploy intelligent models.</p><div class="flex items-center justify-between text-sm text-slate-500 font-medium"><span>By Alan Turing</span><span class="flex items-center gap-1 text-amber-400"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>5.0</span></div></div></a>
+                    <a href="#" class="course-card block rounded-2xl overflow-hidden reveal-up" style="transition-delay: 500ms;"><div class="thumbnail-wrapper rounded-t-2xl"><img src="https://placehold.co/600x400/0f172a/93c5fd?text=UX+Foundations&font=inter" alt="Course thumbnail" class="w-full h-48 object-cover"></div><div class="p-6"><h3 class="font-bold text-xl text-slate-100 mb-2">UX Design Foundations</h3><p class="text-slate-400 text-sm mb-4">Learn the fundamentals of user research, wireframing, and prototyping with Figma.</p><div class="flex items-center justify-between text-sm text-slate-500 font-medium"><span>By Ada Lovelace</span><span class="flex items-center gap-1 text-amber-400"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>4.8</span></div></div></a>
+                    <a href="#" class="course-card block rounded-2xl overflow-hidden reveal-up" style="transition-delay: 600ms;"><div class="thumbnail-wrapper rounded-t-2xl"><img src="https://placehold.co/600x400/0f172a/fca5a5?text=Cybersecurity&font=inter" alt="Course thumbnail" class="w-full h-48 object-cover"></div><div class="p-6"><h3 class="font-bold text-xl text-slate-100 mb-2">Ethical Hacking Expert</h3><p class="text-slate-400 text-sm mb-4">Understand network vulnerabilities and secure systems like a professional.</p><div class="flex items-center justify-between text-sm text-slate-500 font-medium"><span>By Kevin Mitnick</span><span class="flex items-center gap-1 text-amber-400"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .587l3.668 7.568 8.332 1.151-6.064 5.828 1.48 8.279-7.416-3.967-7.417 3.967 1.481-8.279-6.064-5.828 8.332-1.151z"/></svg>4.9</span></div></div></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: About Section -->
+        <section id="about" class="py-20 overflow-hidden">
+            <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="text-content">
+                        <h2 class="text-4xl md:text-5xl font-extrabold section-title-gradient mb-6 reveal-left">Why Skill Up?</h2>
+                        <p class="text-lg text-slate-400 mb-4 reveal-left" style="transition-delay: 200ms;">At Skill Up, we believe education should be a gateway to opportunity, not a barrier. Our mission is to democratize learning by providing affordable, accessible, and highly practical courses that prepare you for the real world.</p>
+                        <p class="text-lg text-slate-400 reveal-left" style="transition-delay: 400ms;">We bridge the gap between traditional education and the fast-paced demands of the tech industry. Learn by doing, build a powerful portfolio, and get the support you need to launch or advance your career.</p>
+                    </div>
+                    <div class="image-content about-image-wrapper reveal-right">
+                        <img src="https://placehold.co/600x500/0f172a/a78bfa?text=Learn.+Build.+Grow.&font=inter" alt="Abstract illustration of learning and growth" class="rounded-3xl shadow-2xl shadow-purple-900/20">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Student Reviews -->
+        <section id="testimonials" class="py-20">
+            <div class="container mx-auto px-6">
+                 <div class="text-center mb-12">
+                    <h2 class="text-4xl md:text-5xl font-extrabold section-title-gradient reveal-up">Loved by Learners Worldwide</h2>
+                    <p class="mt-4 text-lg text-slate-400 max-w-2xl mx-auto reveal-up" style="transition-delay: 200ms;">Don't just take our word for it. Here's what our students have to say about their journey with Skill Up.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="testimonial-card rounded-2xl p-8 reveal-up" style="transition-delay: 300ms;"><div class="flex items-center mb-4"><img src="https://placehold.co/100x100/e2e8f0/0f172a?text=SK" alt="Student avatar" class="w-12 h-12 rounded-full mr-4 border-2 border-purple-400"><div><h4 class="font-bold text-lg text-white">Sarah K.</h4><p class="text-sm text-purple-300">Advanced React & Redux</p></div></div><p class="text-slate-300">"The best investment I've made in my career. The project-based approach meant I wasn't just learning theory; I was building real, portfolio-worthy applications from day one."</p></div>
+                    <div class="testimonial-card rounded-2xl p-8 reveal-up" style="transition-delay: 450ms;"><div class="flex items-center mb-4"><img src="https://placehold.co/100x100/e2e8f0/0f172a?text=MJ" alt="Student avatar" class="w-12 h-12 rounded-full mr-4 border-2 border-pink-400"><div><h4 class="font-bold text-lg text-white">Michael J.</h4><p class="text-sm text-pink-300">AI and Machine Learning</p></div></div><p class="text-slate-300">"I was intimidated by AI, but Skill Up broke down complex topics into understandable chunks. The AI search tool was also a lifesaver for finding quick answers."</p></div>
+                    <div class="testimonial-card rounded-2xl p-8 reveal-up" style="transition-delay: 600ms;"><div class="flex items-center mb-4"><img src="https://placehold.co/100x100/e2e8f0/0f172a?text=CB" alt="Student avatar" class="w-12 h-12 rounded-full mr-4 border-2 border-sky-400"><div><h4 class="font-bold text-lg text-white">Carlos B.</h4><p class="text-sm text-sky-300">Ethical Hacking Expert</p></div></div><p class="text-slate-300">"This course was intense, practical, and incredibly rewarding. The instructors are clearly experts in their field. I landed a cybersecurity job within a month of graduating."</p></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 
+      Section 7: Footer
+    -->
+    <footer class="bg-slate-950/50 border-t border-slate-800">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Brand Info -->
+                <div class="col-span-1 md:col-span-1">
+                    <h2 class="text-2xl font-bold logo-gradient mb-2">Skill Up</h2>
+                    <p class="text-slate-400 text-sm">The future of learning, today.</p>
+                </div>
+                <!-- Links -->
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Platform</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-slate-400 footer-link">Courses</a></li>
+                        <li><a href="#" class="text-slate-400 footer-link">AI Search</a></li>
+                        <li><a href="#" class="text-slate-400 footer-link">For Teams</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-slate-400 footer-link">About Us</a></li>
+                        <li><a href="#" class="text-slate-400 footer-link">Careers</a></li>
+                        <li><a href="#" class="text-slate-400 footer-link">Contact</a></li>
+                        <li><a href="#" class="text-slate-400 footer-link">FAQ</a></li>
+                    </ul>
+                </div>
+                <!-- Socials -->
+                <div>
+                     <h4 class="font-semibold text-white mb-4">Follow Us</h4>
+                     <div class="flex space-x-4">
+                        <a href="#" class="text-slate-500 social-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M22.46 6c-.77.35-1.6.58-2.46.67.88-.53 1.56-1.37 1.88-2.38-.83.49-1.74.85-2.7 1.03-.78-.84-1.9-1.36-3.13-1.36-2.38 0-4.3 1.92-4.3 4.3 0 .34.04.67.11.98C8.28 9.09 5.16 7.38 3.06 4.79c-.34.58-.53 1.27-.53 2.02 0 1.49.76 2.81 1.91 3.58-.7-.02-1.36-.21-1.94-.53v.05c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.3 4.3 0 0 0 4.01 2.98c-1.47 1.15-3.32 1.83-5.33 1.83-.34 0-.68-.02-1.01-.06C3.91 19.82 6.28 20.5 8.84 20.5c7.3 0 11.29-6.06 11.29-11.29l-.01-.51c.78-.56 1.45-1.26 1.99-2.04z"/></svg></a>
+                        <a href="#" class="text-slate-500 social-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 0H4v24h16V0zM8 19H5V8h3v11zM6.5 6.73c-.966 0-1.75-.79-1.75-1.76S5.534 3.21 6.5 3.21s1.75.79 1.75 1.76S7.466 6.73 6.5 6.73zM19 19h-3v-5.6c0-1.33-.025-3.04-1.85-3.04C12.35 10.36 12 11.9 12 13.4V19h-3V8h2.88v1.32h.04c.4-.76 1.37-1.55 2.84-1.55 3.04 0 3.6 2 3.6 4.6V19z"/></svg></a>
+                        <a href="#" class="text-slate-500 social-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
+                     </div>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-slate-800 text-center text-slate-500 text-sm">
+                <p>&copy; 2024 Skill Up. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Hero section animation
+            const heroReveals = document.querySelectorAll('#hero .reveal-up');
+            let heroDelay = 0;
+            heroReveals.forEach(el => {
+                setTimeout(() => { el.classList.add('visible'); }, heroDelay);
+                heroDelay += 200;
+            });
+
+            // General observer for other sections
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right').forEach(el => {
+                // Exclude hero elements from the general observer
+                if (!el.closest('#hero')) {
+                    observer.observe(el);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
